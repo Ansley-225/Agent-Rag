@@ -8,7 +8,7 @@ dotenv.config();
 //  ont met chaque varriable d'environement et le NAMESPACE dans une constante
 const PINECONE_API_KEY = process.env.PINECONE_API_KEY;
 const PINECONE_INDEX = process.env.PINECONE_INDEX;
-const PINECONE_NAMESPACE = "Ansley-Style";
+const PINECONE_NAMESPACE = "ansley-style";
 
 if (!PINECONE_API_KEY || !PINECONE_INDEX) {
   throw new Error("Variables d'environnement Pinecone manquantes.");

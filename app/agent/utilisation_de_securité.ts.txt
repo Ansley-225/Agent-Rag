@@ -1,0 +1,44 @@
+C'est ici que la magie opère. 
+
+// app/api/chat/route.ts (ou votre fichier d'exécution)
+import { agent } from "../chemin/vers/agent";
+import { detecterPromptInjection, sanitiserMessage } from "../chemin/vers/securite";
+
+export async function POST(req: Request) {
+  try {
+    const { message } = await req.json();
+    
+    // 1. Sécurité : Sanitisation basique
+    const messagePropre = sanitiserMessage(message);
+
+    // 2. Sécurité : Détection d'injection
+    if (detecterPromptInjection(messagePropre)) {
+      // On renvoie la réponse de sécurité sans jamais appeler le LLM
+      return new Response(JSON.stringify({
+        reponse: "Je préfère rester concentrée sur notre boutique ANsley Style ! 😊"
+      }), {
+        status: 200, // On renvoie 200 pour ne pas alerter le pirate qu'il a touché un filtre
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
+
+    // 3. Si tout est clean, on lance l'agent
+    const agentInaya = await agent();
+    
+    // 4. Exécution de l'agent (exemple avec .invoke)
+    const resultat = await agentInaya.invoke({
+      messages: [{ role: "user", content: messagePropre }]
+    });
+
+    // Récupérer la dernière réponse de l'IA
+    const derniereReponse = resultat.messages[resultat.messages.length - 1].content;
+
+    return new Response(JSON.stringify({ reponse: derniereReponse }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' }
+    });
+
+  } catch (erreur) {
+    return new Response(JSON.stringify({ erreur: "Erreur interne" }), { status: 500 });
+  }
+}
