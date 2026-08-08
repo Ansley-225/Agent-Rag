@@ -17,7 +17,7 @@ export const decoupePDF= async ():Promise<Document[]>=>{
     } catch (e) {
         console.error("erreur lors de la decoupe du PDF dans le fichier decoupePDF",e)
 
-        const erreurSécurisee= new Error("erreur interne lors du decoupage du PDF")
-        throw erreurSécurisee
+        const erreurSecurisee= new Error("erreur interne lors du decoupage du PDF")
+        throw erreurSecurisee
     }
 }
